@@ -1,0 +1,82 @@
+[
+  {
+    "id": "q1",
+    "question": "What does typeof null return in JavaScript?",
+    "options": ["null", "undefined", "object", "string"],
+    "correctAnswer": "object",
+    "timeLimit": 20
+  },
+  {
+    "id": "q2",
+    "question": "Which concept allows a function to access variables from its outer scope even after the outer function has returned?",
+    "options": ["Prototypal inheritance", "Closures", "Hoisting", "Currying"],
+    "correctAnswer": "Closures",
+    "timeLimit": 20
+  },
+  {
+    "id": "q3",
+    "question": "In the JavaScript event loop, which queue has higher priority: microtask queue or macrotask queue?",
+    "options": ["Macrotask queue", "Microtask queue", "They have equal priority", "It depends on the browser"],
+    "correctAnswer": "Microtask queue",
+    "timeLimit": 20
+  },
+  {
+    "id": "q4",
+    "question": "What is the result of 0 == '' in JavaScript?",
+    "options": ["true", "false", "TypeError", "undefined"],
+    "correctAnswer": "true",
+    "timeLimit": 20
+  },
+  {
+    "id": "q5",
+    "question": "In CSS specificity, which selector has the highest specificity?",
+    "options": ["#id", ".class", "element", "*"],
+    "correctAnswer": "#id",
+    "timeLimit": 20
+  },
+  {
+    "id": "q6",
+    "question": "Which HTTP method is idempotent and used to update or replace an entire resource?",
+    "options": ["POST", "PATCH", "PUT", "DELETE"],
+    "correctAnswer": "PUT",
+    "timeLimit": 20
+  },
+  {
+    "id": "q7",
+    "question": "What happens when one promise in Promise.all() rejects?",
+    "options": [
+      "The other promises continue and results are partial",
+      "The entire Promise.all() rejects immediately",
+      "It returns undefined for the rejected promise",
+      "It retries the rejected promise"
+    ],
+    "correctAnswer": "The entire Promise.all() rejects immediately",
+    "timeLimit": 20
+  },
+  {
+    "id": "q8",
+    "question": "What value does a var-declared variable have before its declaration statement is reached?",
+    "options": ["null", "ReferenceError is thrown", "undefined", "0"],
+    "correctAnswer": "undefined",
+    "timeLimit": 20
+  },
+  {
+    "id": "q9",
+    "question": "Which protocol provides full-duplex communication between client and server over a single TCP connection?",
+    "options": ["REST", "WebSocket", "HTTP/2", "GraphQL"],
+    "correctAnswer": "WebSocket",
+    "timeLimit": 20
+  },
+  {
+    "id": "q10",
+    "question": "What does Array.prototype.map() return?",
+    "options": [
+      "The original array, modified in place",
+      "A new array with the results of calling the callback on every element",
+      "undefined",
+      "The first element that matches the callback"
+    ],
+    "correctAnswer": "A new array with the results of calling the callback on every element",
+    "timeLimit": 20
+  }
+]
