@@ -13,6 +13,8 @@ export const WS_EVENTS = {
   GAME_STARTED: 'game:started',
   GAME_QUESTION: 'game:question',
   GAME_QUESTION_RESULT: 'game:question_result',
+  GAME_ANSWER_COUNT: 'game:answer_count',
+  GAME_ANSWER_ACK: 'game:answer_ack',
   GAME_ENDED: 'game:ended',
   ERROR: 'error',
 }

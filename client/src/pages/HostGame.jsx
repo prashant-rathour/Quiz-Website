@@ -14,7 +14,7 @@ export default function HostGame() {
     setCurrentScreen,
   } = useQuiz()
 
-  const { currentQuestion, questionResult, players } = gameState
+  const { currentQuestion, questionResult, players, answerCount } = gameState
   const [timerExpired, setTimerExpired] = useState(false)
   const [nextCountdown, setNextCountdown] = useState(0)
 
@@ -71,11 +71,11 @@ export default function HostGame() {
   }
 
   const options = currentQuestion.options || []
-  const correctAnswer = questionResult?.correctAnswer
+  const correctText = questionResult?.correctOptionText
 
   function getOptionState(optionText) {
     if (!questionResult) return 'default'
-    if (optionText === correctAnswer) return 'correct'
+    if (optionText === correctText) return 'correct'
     return 'default'
   }
 
@@ -113,6 +113,23 @@ export default function HostGame() {
           totalQuestions={currentQuestion.totalQuestions ?? 0}
         />
 
+        {/* Live answer count (Kahoot-style) */}
+        {!questionResult && answerCount.total > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="glass rounded-xl p-4 text-center"
+          >
+            <div className="flex items-center justify-center gap-3">
+              <div className="text-3xl font-extrabold text-accent font-mono">
+                {answerCount.answered}
+                <span className="text-text-secondary text-lg font-semibold"> / {answerCount.total}</span>
+              </div>
+            </div>
+            <p className="text-text-secondary text-sm mt-1">answers in</p>
+          </motion.div>
+        )}
+
         {/* Options (host view — non-interactive) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {options.map((opt, i) => (
@@ -137,7 +154,7 @@ export default function HostGame() {
               className="glass rounded-xl p-4 text-center space-y-3"
             >
               <p className="text-success font-semibold">
-                ✓ Correct answer: {correctAnswer}
+                ✓ Correct answer: {correctText}
               </p>
               {questionResult.playerResults && (
                 <div className="flex flex-wrap justify-center gap-2 text-sm">

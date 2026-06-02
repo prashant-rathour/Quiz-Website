@@ -11,6 +11,8 @@ const initialGameState = {
   players: [],
   currentQuestion: null,
   myAnswer: null,
+  answerAcked: false,
+  answerCount: { answered: 0, total: 0 },
   questionResult: null,
   finalLeaderboard: [],
   errorMessage: null,
@@ -82,6 +84,8 @@ export function useQuizSocket() {
         ...prev,
         currentQuestion: data,
         myAnswer: null,
+        answerAcked: false,
+        answerCount: { answered: 0, total: 0 },
         questionResult: null,
       }))
     })
@@ -99,6 +103,21 @@ export function useQuizSocket() {
         ...prev,
         status: 'ended',
         finalLeaderboard: data.leaderboard || data.players || [],
+      }))
+    })
+
+    // ── Answer feedback events ──────────────────────
+    socket.on(WS_EVENTS.GAME_ANSWER_COUNT, (data) => {
+      setGameState((prev) => ({
+        ...prev,
+        answerCount: data,
+      }))
+    })
+
+    socket.on(WS_EVENTS.GAME_ANSWER_ACK, () => {
+      setGameState((prev) => ({
+        ...prev,
+        answerAcked: true,
       }))
     })
 

@@ -31,9 +31,9 @@ function emitQuestion(io, room, roomCode) {
  * then auto-advances to the next question (or ends the game).
  */
 function handleQuestionEnd(io, room, roomCode) {
-  // Guard: prevent double-resolution
-  if (room._resolving) return;
-  room._resolving = true;
+  // Guard: prevent double-resolution per question (use index, not boolean)
+  if (room._resolvingQuestionIndex === room.currentQuestionIndex) return;
+  room._resolvingQuestionIndex = room.currentQuestionIndex;
 
   gameLogic.clearAutoAdvanceTimer(room);
 
@@ -48,7 +48,6 @@ function handleQuestionEnd(io, room, roomCode) {
   // Auto-advance after the results display period
   room.resultsTimer = setTimeout(() => {
     room.resultsTimer = null;
-    room._resolving = false;
 
     const { hasMore } = roomManager.advanceQuestion(roomCode);
 
@@ -206,7 +205,16 @@ function wsHandler(io, socket) {
         return socket.emit('error', { message: 'You have already answered this question' });
       }
 
-      logger.ws(`Player ${socket.id} answered in room ${roomCode}`);
+      // Acknowledge the answer to the player
+      socket.emit('game:answer_ack', { accepted: true });
+
+      // Broadcast live answer count to the room (Kahoot-style)
+      io.to(roomCode).emit('game:answer_count', {
+        answered: room.currentAnswers.size,
+        total: room.players.size,
+      });
+
+      logger.ws(`Player ${socket.id} answered in room ${roomCode} (${room.currentAnswers.size}/${room.players.size})`);
 
       // If everyone has answered, resolve immediately (don't wait for timer)
       if (allAnswered) {

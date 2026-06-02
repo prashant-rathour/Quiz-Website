@@ -41,7 +41,7 @@ export default function ManualQuestionForm({ onAddQuestion, questionNumber }) {
     onAddQuestion({
       question: question.trim(),
       options: options.map((o) => o.trim()),
-      correctAnswer: options[correctAnswer].trim(),
+      correctAnswer: OPTION_LABELS[correctAnswer],
       timeLimit,
     })
 

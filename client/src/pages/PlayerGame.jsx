@@ -18,7 +18,7 @@ export default function PlayerGame() {
     socket,
   } = useQuiz()
 
-  const { currentQuestion, myAnswer, questionResult, players } = gameState
+  const { currentQuestion, myAnswer, answerAcked, answerCount, questionResult, players } = gameState
   const [timerExpired, setTimerExpired] = useState(false)
   const [nextCountdown, setNextCountdown] = useState(0)
 
@@ -84,7 +84,7 @@ export default function PlayerGame() {
   }
 
   const options = currentQuestion.options || []
-  const correctAnswer = questionResult?.correctAnswer
+  const correctText = questionResult?.correctOptionText
   const buttonsDisabled = myAnswer != null || timerExpired || !!questionResult
 
   function getOptionState(optionText) {
@@ -92,9 +92,9 @@ export default function PlayerGame() {
       if (myAnswer === optionText) return 'selected'
       return 'default'
     }
-    // After result
-    if (optionText === correctAnswer) return 'correct'
-    if (myAnswer === optionText && optionText !== correctAnswer) return 'wrong'
+    // After result — compare by option text, not letter
+    if (optionText === correctText) return 'correct'
+    if (myAnswer === optionText && optionText !== correctText) return 'wrong'
     return 'default'
   }
 
@@ -145,7 +145,7 @@ export default function PlayerGame() {
 
         {/* Answer locked banner */}
         <AnimatePresence>
-          {myAnswer != null && !questionResult && (
+        {myAnswer != null && !questionResult && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
@@ -153,7 +153,12 @@ export default function PlayerGame() {
               className="overflow-hidden"
             >
               <div className="glass rounded-xl p-3 text-center text-accent font-semibold text-sm">
-                ✓ Answer locked in — waiting for time to run out…
+                {answerAcked ? '✓' : '⏳'} Answer locked in — waiting for others…
+                {answerCount.total > 0 && (
+                  <span className="ml-2 text-text-secondary font-normal">
+                    ({answerCount.answered}/{answerCount.total} answered)
+                  </span>
+                )}
               </div>
             </motion.div>
           )}

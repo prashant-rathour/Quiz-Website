@@ -6,7 +6,7 @@
  * correct-answer indicators (Answer:/Correct:/Ans: lines, or * / ✓ marks).
  */
 
-const pdf = require('pdf-parse');
+const { PDFParse } = require('pdf-parse');
 const logger = require('./logger');
 
 /* ------------------------------------------------------------------ */
@@ -20,7 +20,7 @@ const QUESTION_NUM_RE = /^\d+[.)]\s*/;
 const OPTION_RE = /^([A-Da-d])[).:\s]\s*(.*)/;
 
 /** Matches a correct-answer indicator line */
-const ANSWER_LINE_RE = /^(?:answer|correct|ans)\s*[:]\s*([A-Da-d])/i;
+const ANSWER_LINE_RE = /^(?:correct\s+answer|answer|correct|ans)\s*[:]\s*([A-Da-d])/i;
 
 /** Markers placed after option text to flag the correct answer */
 const CORRECT_MARKER_RE = /[*✓]\s*$/;
@@ -146,14 +146,15 @@ async function extractQuestionsFromPdf(buffer) {
     throw new Error('Invalid PDF buffer: expected a non-empty Buffer');
   }
 
-  let data;
+  let textResult;
   try {
-    data = await pdf(buffer);
+    const parser = new PDFParse({ data: new Uint8Array(buffer) });
+    textResult = await parser.getText();
   } catch (err) {
     throw new Error(`Failed to parse PDF file: ${err.message}`);
   }
 
-  const text = data.text;
+  const text = textResult.text;
   if (!text || text.trim().length === 0) {
     throw new Error('PDF file contains no extractable text');
   }
@@ -167,7 +168,7 @@ async function extractQuestionsFromPdf(buffer) {
     );
   }
 
-  logger.info(`Extracted ${questions.length} question(s) from PDF (${data.numpages} page(s))`);
+  logger.info(`Extracted ${questions.length} question(s) from PDF (${textResult.total} page(s))`);
   return questions;
 }
 

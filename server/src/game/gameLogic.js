@@ -51,9 +51,13 @@ function getScoreboard(room) {
  */
 function resolveQuestion(room) {
   const currentQuestion = room.questions[room.currentQuestionIndex];
-  const correctAnswer = currentQuestion.correctAnswer;
+  const correctAnswer = currentQuestion.correctAnswer.toUpperCase();
   const timeLimit = currentQuestion.timeLimit;
   const questionStartTime = room.questionStartTime;
+
+  // Determine the correct option's index and text for client-side matching
+  const correctIndex = correctAnswer.charCodeAt(0) - 65; // A=0, B=1, C=2, D=3
+  const correctOptionText = currentQuestion.options[correctIndex] || '';
 
   const playerResults = [];
 
@@ -66,7 +70,14 @@ function resolveQuestion(room) {
 
     if (answerRecord) {
       answer = answerRecord.answer;
-      isCorrect = answer === correctAnswer;
+
+      // The client sends option TEXT (e.g. "New Delhi"), so convert to letter
+      const answerIdx = currentQuestion.options.indexOf(answer);
+      const answerLetter = answerIdx >= 0
+        ? String.fromCharCode(65 + answerIdx)
+        : answer.toUpperCase();
+
+      isCorrect = answerLetter === correctAnswer;
 
       // Calculate time taken in seconds
       const timeTaken = Math.min(
@@ -93,6 +104,8 @@ function resolveQuestion(room) {
 
   return {
     correctAnswer,
+    correctIndex,
+    correctOptionText,
     playerResults,
     scoreboard,
   };
